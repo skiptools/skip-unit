@@ -1,7 +1,7 @@
 # Skip configuration for SkipUnit module
 
-#skip:
-#  package: 'skip.unit'
+skip:
+  testFixtures: true
 
 # the blocks to add to the settings.gradle.kts
 settings:
@@ -124,7 +124,6 @@ build:
         - 'api(testLibs.androidx.test.runner)'
         - 'api(testLibs.kotlinx.coroutines.test)'
         - 'api(testLibs.kotlin.test.junit)'
-        - 'api(testLibs.test.parameter.injector)'
         - 'testImplementation(testLibs.asm)'
         - 'testImplementation(testLibs.robolectric)'
         - 'testImplementation(testLibs.androidx.test.core)'
@@ -135,6 +134,16 @@ build:
         - 'androidTestImplementation(testLibs.androidx.test.rules)'
         - 'androidTestImplementation(testLibs.androidx.test.ext.junit)'
         - 'androidTestImplementation(testLibs.androidx.test.espresso.core)'
+
+    - block: 'dependencies'
+      export: false
+      contents:
+        - 'testFixturesApi(testLibs.test.parameter.injector)'
+
+    - block: 'android'
+      export: false
+      contents:
+        - 'testFixtures.enable = true'
 
     - block: 'android'
       contents:
